@@ -10,7 +10,7 @@ Bogenlänge
 
 [d(Punkt, Graph)](#d_punkt_graph)
 
-Rotationsvolumen
+[Rotationsvolumen](#rotationsvolumen)
 
 
 ***
@@ -21,7 +21,7 @@ Rotationsvolumen
 
 Calculates maximum and minimum distance from a point (A|B) to a function f(x).
 
-Looks like this in Casio-Basic Code
+Looks like this in Casio-Basic Code:
 
 ```
 "Punkt (A|B)"
@@ -39,4 +39,32 @@ Locate 4, 5, "Angabe von (x|d)"
 C = 1 => FMin(Y15, E, F)◢
 C = 2 => FMax(Y15, E, F)◢
 ```
+
+</div>
+
+<div id=rotationsvolumen>
+
+## Rotationsvolumen 
+
+Calculates the Volume of a function f(x) when rotated.
+
+Looks like this in Casio-Basic Code:
+
+```
+"f(x)="? -> Y14
+"Intervall [a|b]"
+"a="? -> A
+"b="? -> B
+ClrText
+Locate 7, 4, "Calculating"
+∫(Y14², A, B) -> O
+πO -> V
+ClrText
+Locate 2, 3, "V="
+Locate 5, 3, V
+Locate 2, 4, " =π·"
+Locate 6, 4, O
+Locate 2, 6, "Als 'V' gespeichert"◢
+```
+
 </div>
