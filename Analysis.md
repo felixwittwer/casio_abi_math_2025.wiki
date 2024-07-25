@@ -1,5 +1,3 @@
-# Analysis
-
 Kurvendisskussion
 
 Tangente Normale
