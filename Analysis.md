@@ -18,6 +18,7 @@ Rotationsvolumen
 ***
 
 <div id=d_punkt_graph>
+
 ## d(Punkt, Graph) 
 
 Calculates maximum and minimum distance from a point (A|B) to a function f(x).
