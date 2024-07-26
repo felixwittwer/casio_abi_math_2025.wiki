@@ -19,7 +19,7 @@
 
 ## Kurvendisskussion
 
-Let's you calculate things like symmetry and global extrema that arent supported by the original casio GRAPH menu.
+Let's you calculate things like symmetry and global extrema that aren't supported by the original casio GRAPH menu.
 
 All options in this menu are calcuated for an intervall specified at the start to the menu.
 
@@ -56,9 +56,6 @@ Lbl G
 ViewWindow A, B, 1, ﹣10, 10
 Graph Y=Y11◢
 Goto K
-Lbl 3
-"MX+N" -> Y12
-"AX+B" -> Y13
 ```
 
 </div>
@@ -67,7 +64,44 @@ Lbl 3
 
 ## Tangente Normale
 
+Calculates tangents and normals 
 
+a) directly on a point of the function
+
+b) from a point outside of the function
+
+Looks like this in Casio-Basic Code:
+
+```
+"MX+N" -> 12
+"AX+B" -> 13
+Menu "Tangenten &amp; Normalen", "Zurück", 0, "auf dem Graphen", A, "von außerhalb", B
+Lbl A
+ClrText
+"Funktion f(x)"? -> Y11
+"x"? -> S
+Y11(S) -> F
+d/dx(Y11, S) -> M
+ClrText
+F - MS -> N
+﹣1⌟M -> A
+F - AS -> B
+Locate 2, 2, "t=mx+n"
+Locate 2, 3, "m="
+Locate 2, 4, "n="
+Locate 4, 3, M
+Locate 4, 4, N
+Locate 3, 5, "n=ax+b"
+Locate 3, 6, "a="
+Locate 3, 7, "b="
+Locate 5, 6, A
+Locate 5, 7, B◢
+ClrGraph
+ViewWindow S - 5, S + 5, 1, Y11(S) - 5, Y11(S) + 5
+Graph Y=Y11
+Tangent Y11, S
+Normal Y11, S◢
+```
 
 </div>
 
@@ -75,7 +109,35 @@ Lbl 3
 
 ## y=mx+n aus 2 Pkt
 
+Calculates a linear function from two given points.
 
+Looks like this in Casio-Basic Code:
+
+```
+"(A|B) und (C|D)"
+"A"? -> A
+"B"? -> B
+"C"? -> C
+"D"? -> D
+(D - B) / (C - A) -> M
+B - A * M -> N
+ClrText
+Locate 3, 2, "y=mx+n"
+Locate 3, 3, "m="
+Locate 3, 4, "n="
+Locate 5, 3, M
+Locate 5, 4, N
+Locate 3, 5, "Nullstelle:"
+Locate 15, 5, ﹣N / M
+Locate 3, 6, "Winkel:"
+Locate 11, 6, atan M
+Locate 15, 6, "°      "◢
+﹣N / M -> R
+ClrGraph
+ViewWindow ﹣Abs (R) - 5, Abs (R) + 5, 1, (﹣Abs N) - 5, (Abs N) + 5
+Graph Y=MX + N◢
+"MX+N" -> Y11
+```
 
 </div>
 
@@ -83,7 +145,21 @@ Lbl 3
 
 ## Neigungswinkel
 
+Calculates the increase of a function at a specific point in percent %.
 
+Looks like this in Casio-Basic Code:
+
+```
+"Funktion"? -> Y11
+"Stelle x0"? -> C
+ClrText
+Locate 3, 3, "α="
+Locate 6, 3, atan d/dx(Y11, C)
+Locate 12, 3, "°         "
+Locate 3, 5, "entspr."
+Locate 11, 5, d/dx(Y11, C) * 100
+Locate 17, 5, "%         "◢
+```
 
 </div>
 
@@ -93,7 +169,27 @@ Lbl 3
 
 ## Bogenlänge
 
+Imagine a function like a rope, if you would pull it tight it would represent a lentgh. This length can be calculated with the help of this menu.
 
+Looks like this in Casio-Basic Code:
+
+```
+"f(x)"? -> Y14
+"Intervall [a|b]"
+"a"? -> A
+"b="? -> B
+"&#7F26;Y14,X)" -> Y15
+ClrText
+Locate 7, 4, "Calculating"
+∫(√(1 + (Y15)²), A, B) -> L
+"" -> Y14
+"" -> Y15
+ClrText
+Locate 2, 2, "Bogenlänge:"
+Locate 2, 4, "L="
+Locate 4, 4, L
+Locate 2, 6, "Als 'L' gespeichert"◢
+```
 
 </div>
 
