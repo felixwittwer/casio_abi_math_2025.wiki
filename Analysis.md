@@ -8,7 +8,7 @@
 
 [Bogenlänge](#bogenlänge)
 
-[d(Punkt, Graph)](#dpunkt_graph)
+[d(Punkt, Graph)](#dpunkt-graph)
 
 [Rotationsvolumen](#rotationsvolumen)
 
