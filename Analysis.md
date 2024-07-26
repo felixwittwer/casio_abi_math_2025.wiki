@@ -19,7 +19,47 @@
 
 ## Kurvendisskussion
 
+Let's you calculate things like symmetry and global extrema that arent supported by the original casio GRAPH menu.
 
+All options in this menu are calcuated for an intervall specified at the start to the menu.
+
+Looks like this in Casio-Basic Code:
+```
+"Funktion"? -> Y11
+Lbl H
+"zu untersuchendes    Intervall [a;b]      a"? -> A
+"b"? -> B
+Lbl K
+ClrText
+Menu "Kurvendiskussion", "Zurück", 0, "Nullstellen", D, "Globale Extrema", E, "Symmetrie", F, "Zeichen", G, "Intervall ändern", H
+Lbl D
+"Nullstellen der Fnkt."
+SolveN(Y11)◢
+Goto K
+Lbl E
+ClrText
+"Globales Minimum"
+FMin(Y11, A, B)◢
+"Globales Maximum"
+FMax(Y11, A, B)◢
+Goto K
+Lbl F
+ClrText
+0 -> S
+Y11(X) = Y11(﹣X) => 1 -> S
+﹣Y11(﹣X) = Y11(X) => 2 -> S
+S = 1 => Locate 1, 2, "achsensymmetr. zu x=0"◢
+S = 2 => Locate 1, 2, "punktsymmetr. z (0|0)"◢
+S = 0 => Locate 1, 2, "keine Symmetie"◢
+Goto K
+Lbl G
+ViewWindow A, B, 1, ﹣10, 10
+Graph Y=Y11◢
+Goto K
+Lbl 3
+"MX+N" -> Y12
+"AX+B" -> Y13
+```
 
 </div>
 
