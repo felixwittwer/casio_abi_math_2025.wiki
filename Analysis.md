@@ -1,12 +1,12 @@
-Kurvendisskussion
+[Kurvendisskussion](#kurvendiskussion)
 
-Tangente Normale
+[Tangente Normale](#tangente_normale)
 
-y=mx+n aus 2 Pkt
+[y=mx+n aus 2 Pkt](#y=mx+n_2pkt)
 
-Neigungswinkel
+[Neigungswinkel](#neigungswinkel)
 
-Bogenlänge
+[Bogenlänge](#bogenlänge)
 
 [d(Punkt, Graph)](#d_punkt_graph)
 
@@ -14,6 +14,48 @@ Bogenlänge
 
 
 ***
+
+<div id=kurvendiskussion>
+
+## Kurvendisskussion
+
+
+
+</div>
+
+<div id=tangente_normale>
+
+## Tangente Normale
+
+
+
+</div>
+
+<div id=y=mx+n_2pkt>
+
+## y=mx+n aus 2 Pkt
+
+
+
+</div>
+
+<div id=neigungswinkel>
+
+## Neigungswinkel
+
+
+
+</div>
+
+</div>
+
+<div id=bogenlänge>
+
+## Bogenlänge
+
+
+
+</div>
 
 <div id=d_punkt_graph>
 
