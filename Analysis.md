@@ -19,7 +19,9 @@
 
 ## Kurvendisskussion
 
-Let's you calculate things like symmetry and global extrema that aren't supported by the original casio GRAPH menu.
+Let's you calculate things like symmetry, Sattelpunkte and global extrema that aren't supported by the original casio GRAPH menu.
+
+All menu options with "[" at the and make use of the Intervall specified at the beginning.
 
 All options in this menu are calcuated for an intervall specified at the start to the menu.
 
@@ -31,7 +33,7 @@ Lbl H
 "b"? -> B
 Lbl K
 ClrText
-Menu "Kurvendiskussion", "Zurück", 0, "Nullstellen", D, "Globale Extrema", E, "Symmetrie", F, "Zeichen", G, "Intervall ändern", H
+Menu "Kurvendiskussion", "Zurück", 0, "Nullstellen", D, "Globale Extrema[", E, "Sattelpunkte", F, "Symmetrie", G, "Zeichnen       [", H, "Intervall ändern", I
 Lbl D
 "Nullstellen der Fnkt."
 SolveN(Y11)◢
@@ -44,6 +46,38 @@ FMin(Y11, A, B)◢
 FMax(Y11, A, B)◢
 Goto K
 Lbl F
+ClrList 21 : ClrList 22 : ClrList 23 : ClrList 24
+"Achtung nur          Annäherung durch TR"
+"&#7F26;Y11,X)" -> Y16 : "&#7F27;Y11,X)" -> Y17
+Prog "ABIA2 25"
+1 -> Z
+For 1 -> X To Dim List 21
+	For 1 -> Y To Dim List 22
+		If List 21[X] = List 22[Y] :Then
+			List 21[X] -> List 23[Z] : Z + 1 -> Z
+		IfEnd
+	Next
+Next
+1 -> Z
+0 -> S
+"Checking f'''(X)!=0"
+For 1 -> X To Dim List 23
+	If Y17(List 23[X] - 0.001) > 0 And Y17(List 23[X] + 0.001) < 0 Or Y17(List 23[X] - 0.001) < 0 And Y17(List 23[X] + 0.001) > 0 :Then
+		List 23[X] -> List 24[Z] : Z + 1 -> Z : 1 -> S
+	IfEnd
+Next
+ClrText
+If S = 0 :Then
+	"keine Sattelpunkte"
+IfEnd
+If S = 1 :Then
+	"Sattelpunkte:"
+	For 1 -> X To Dim List 24
+		Locate 1, X + 2, "(" : Locate 2, X + 2, List 24[X] : Locate 10, X + 2, "|" : Locate 11, X + 2, 11(List 24[X]) : Locate 19, X + 2, ")"
+	Next◢
+IfEnd
+Goto K
+Lbl G
 ClrText
 0 -> S
 Y11(X) = Y11(﹣X) => 1 -> S
@@ -52,7 +86,7 @@ S = 1 => Locate 1, 2, "achsensymmetr. zu x=0"◢
 S = 2 => Locate 1, 2, "punktsymmetr. z (0|0)"◢
 S = 0 => Locate 1, 2, "keine Symmetie"◢
 Goto K
-Lbl G
+Lbl H
 ViewWindow A, B, 1, ﹣10, 10
 Graph Y=Y11◢
 Goto K
