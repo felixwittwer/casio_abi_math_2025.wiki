@@ -23,7 +23,7 @@ Let's you calculate things like symmetry, Sattelpunkte and global extrema that a
 
 All menu options with "[" at the and make use of the Intervall specified at the beginning.
 
-All options in this menu are calcuated for an intervall specified at the start to the menu.
+In general the function Sattelpunkte is able to calculate multiple different Sattelpunkte but in real use the SolveN function has dificulties to calculate for large functions.
 
 Looks like this in Casio-Basic Code:
 ```
