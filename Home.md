@@ -33,3 +33,15 @@ Index
   * [Spiegeln](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Geometrie#Spiegeln)
 
   * [Sonstiges](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Geometrie#Sonstiges)
+
+* [Stochastik](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Stochastik)
+
+  * [Kombinatorik](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Stochastik#Kombinatorik)
+
+  * [Vierfeldertafel](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Stochastik#Vierfeldertafel)
+
+  * [Binomialverteilung](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Stochastik#Binomialverteilung)
+
+  * [Normalverteilung](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Stochastik#Normalverteilung)
+
+  * [Signifikanztest](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Stochastik#Signifikanztest)
