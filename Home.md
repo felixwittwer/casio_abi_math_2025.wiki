@@ -22,14 +22,14 @@ Index
 
 * [Geometrie](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Geometrie)
 
-  * [Lagebeziehung](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#Lagebeziehung)
+  * [Lagebeziehung](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Geometrie#Lagebeziehung)
 
-  * [Vektoren](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#Vektoren)
+  * [Vektoren](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Geometrie#Vektoren)
 
-  * [Geraden](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#Geraden)
+  * [Geraden](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Geometrie#Geraden)
 
-  * [Ebenen](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#Ebenen)
+  * [Ebenen](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Geometrie#Ebenen)
 
-  * [Spiegeln](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#Spiegeln)
+  * [Spiegeln](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Geometrie#Spiegeln)
 
-  * [Sonstiges](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#Sonstiges)
+  * [Sonstiges](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Geometrie#Sonstiges)
