@@ -19,4 +19,17 @@ Index
   * [d(Punkt, Graph)](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#dpunkt-graph)
 
   * [Rotationsvolumen](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#rotationsvolumen)
+
 * [Geometrie](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Geometrie)
+
+  * [Lagebeziehung](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#Lagebeziehung)
+
+  * [Vektoren](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#Vektoren)
+
+  * [Geraden](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#Geraden)
+
+  * [Ebenen](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#Ebenen)
+
+  * [Spiegeln](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#Spiegeln)
+
+  * [Sonstiges](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#Sonstiges)
