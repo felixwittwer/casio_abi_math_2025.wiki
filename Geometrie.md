@@ -531,11 +531,59 @@ If K = 31 : Then Goto 5
 
 ## Geraden
 
-calculates everything that has to do with lines
+calculates everything that has to do with lines e.g. test weather a point is part of the given line, line from points, ...
 
 Looks like this in Casio-Basic Code:
 ```
-
+Lbl 0
+ClrText
+Menu "Geraden", "Zurück", 1, "Gerade aus Pnkte", 2, "Pnkte aus Gerade", 3, "Punktprobe", 4, "geg. Parameter", 3, "geg. Komponente", 5
+Lbl 1
+Prog "ABIG1 25"
+Lbl 2
+"x Punkt A"? -> A : "y Punkt A"? -> B : "z Punkt A"? -> C : ClrText
+"x Punkt B"? -> D : "y Punkt B"? -> E : "z Punkt B"? -> F : ClrText
+D - A -> G : E - B -> H : F - C -> I
+Goto P
+Lbl 3
+"Stützvektor" : "x"? -> A : "y"? -> B : "z"? -> C : ClrText
+"Richtungsvektor" : "ax"? -> G : "ay"? -> H : "az"? -> I : ClrText
+"Parameter" : "r"? -> R
+A + R * G -> D : B + R * H -> E : C + R * I -> F
+Goto P
+Lbl P
+ClrText
+Locate 2, 2, "A(" : Locate 4, 2, A : Locate 8, 2, "|" : Locate 9, 2, B : Locate 13, 2, "|" : Locate 14, 2, C : Locate 18, 2, ")"
+Locate 2, 3, "B(" : Locate 4, 3, D : Locate 8, 3, "|" : Locate 9, 3, E : Locate 13, 3, "|" : Locate 14, 3, F : Locate 18, 3, ")"
+Locate 1, 5, "g: x=" : Locate 4, 4, "->"
+Locate 6, 4, A : Locate 6, 5, B : Locate 6, 6, C
+Locate 11, 5, "+r*"
+Locate 14, 4, G : Locate 14, 5, H : Locate 14, 6, I◢
+Goto 0
+Lbl 4
+Prog "ABIG2 25"
+Lbl 5
+"Stützvektor" : "x"? -> A : "y"? -> B : "z"? -> C : ClrText
+"Richtungsvektor" : "ax"? -> G : "ay"? -> H : "az"? -> I : ClrText
+"Welche Komponente istgegeben?"
+"x= (1)"
+"y= (2)"
+"z= (3)"? -> G
+"Koordinate"? -> H
+D != 0 And G = 1 => (H - A) / D -> I
+E != 0 And G = 2 => (H - B) / E -> I
+F != 0 And G = 3 => (H - C) / F -> I
+ClrText
+Locate 1, 2, "x="
+Locate 1, 3, "y="
+Locate 1, 4, "z="
+Locate 1, 5, "Parameter"
+Locate 1, 6, "="
+Locate 3, 2, A + I * D
+Locate 3, 3, B + I * E
+Locate 3, 4, C + I * F
+Locate 3, 6, I◢
+Goto 0
 ```
 
 </div>
@@ -546,9 +594,129 @@ Looks like this in Casio-Basic Code:
 
 calculates everything that has to do with planes
 
+especially converting them into different forms
+
 Looks like this in Casio-Basic Code:
 ```
-
+Lbl 0
+ClrText
+Menu "Ebenen", "Zurück", 1, "Ebenengleichung", 2
+Lbl 1
+Prog "ABIG1 25"
+Lbl 2
+Menu "Wie ist E gegeben?", "Zurück", 0, "3 Punkte", A, "Koordinatenform", B, "Parameterform", C, "Hessesche N-Form ", D
+Lbl A
+"A(x,y,z)" : "x="? -> J : "y="? -> K : "z="? -> L : ClrText
+"B(x,y,z)" : "x="? -> D : "y="? -> E : "z="? -> F : ClrText
+"C(x,y,z)" : "x="? -> G : "y="? -> H : "z="? -> I
+D - J -> D
+E - K -> E
+F - L -> F
+G - J -> G
+H - K -> H
+I - L -> I
+EI - FH -> A
+FG - DI -> B
+DH - EG -> C
+For 19 -> T To 2 Step ﹣1
+	If Frac (A⌟T) = 0 And Frac (B⌟T) = 0 And Frac (C⌟T) = 0 :Then
+		A⌟T -> A
+		B⌟T -> B
+		C⌟T -> C
+	IfEnd
+Next
+AJ + BK + CL -> M
+Goto 9
+Lbl B
+ClrText
+"ax+by+cz=d" : "a="? -> A : "b="? -> B : "c="? -> C : "d="? -> M
+For 2 -> T To 19
+	If Frac (A⌟T) = 0 And Frac (B⌟T) = 0 And Frac (C⌟T) = 0 And Frac (M⌟T) = 0 :Then
+		A⌟T -> A
+		B⌟T -> B
+		C⌟T -> C
+		M⌟T -> M
+	IfEnd
+Next
+If A != 0 :Then
+	﹣B -> D : A -> E : 0 -> F
+	﹣C -> G : 0 -> H : A -> I
+	M⌟A -> J : 0 -> K : 0 -> L
+IfEnd
+If B != 0 :Then
+	﹣B -> D : A -> E : 0 -> F
+	0 -> G : C -> H : ﹣B -> I
+	0 -> J : M⌟B -> K : 0 -> L
+IfEnd
+If C != 0 :Then
+	﹣C -> D : 0 -> E : A -> F
+	0 -> G : ﹣C -> H : B -> I
+	0 -> J : 0 -> K : M⌟C -> L
+IfEnd
+Lbl C
+ClrText
+"Stützvektor:" : "x="? -> J : "y="? -> K : "z="? -> L : ClrText
+"1.Richtungsvektor:" : "x="? -> D : "y="? -> E : "z="? -> F : ClrText
+"2.Richtungsvektor:" : "x="? -> G : "y="? -> H : "z="? -> I : ClrText
+EI - FH -> A
+FG - DI -> B
+DH - EG -> C
+For 2 -> T To 19
+	If Frac (A⌟T) = 0 And Frac (B⌟T) = 0 And Frac (C⌟T) = 0 :Then
+		A⌟T -> A
+		B⌟T -> B
+		C⌟T -> C
+	IfEnd
+Next
+JA + KB + LC -> M
+Goto 9
+Lbl D
+ClrText
+"Ortsvektor zum Punkt" : "P(x,y,z)" : "x="? -> J : "y="? -> K : "z="? -> L : ClrText
+"Normalenvektor:" : "x="? -> A : "y="? -> B : "z="? -> C
+For 19 -> T To 2 Step ﹣1
+	If Frac (A⌟T) = 0 And Frac (B⌟T) = 0 And Frac (C⌟T) = 0 :Then
+		A⌟T -> A : B⌟T -> B : C⌟T -> C
+	IfEnd
+Next
+If A != 0 :Then
+	﹣B -> D : A -> E : 0 -> F
+	﹣C -> G : 0 -> H : A -> I
+IfEnd
+If B != 0 :Then
+	﹣B -> D : A -> E : 0 -> F
+	0 -> G : C -> H : ﹣B -> I
+IfEnd
+If C != 0 :Then
+	﹣C -> D : 0 -> E : A -> F
+	0 -> G : ﹣C -> H : B -> I
+IfEnd
+AJ + BK + CL -> M
+Goto 9
+Lbl 9
+ClrText
+"Koordinatenform      ax+by+cz=d:"
+Locate 3, 4, "a=" : Locate 5, 4, A
+Locate 3, 5, "b=" : Locate 5, 5, B
+Locate 3, 6, "c=" : Locate 5, 6, C
+Locate 3, 7, "d=" : Locate 5, 7, M◢
+ClrText
+"Parameterform:"
+Locate 1, 6, "x=" : Locate 1, 5, "->"
+Locate 3, 5, J : Locate 3, 6, K : Locate 3, 7, L
+Locate 6, 6, "+r"
+Locate 8, 5, D : Locate 8, 6, E : Locate 8, 7, F
+Locate 13, 6, "+s"
+Locate 15, 5, G : Locate 15, 6, H : Locate 15, 7, I◢
+ClrText
+"H'sche N-Form:"
+Locate 1, 6, "(x-"
+Locate 4, 5, J : Locate 4, 6, K : Locate 4, 7, L
+Locate 8, 6, ") ○"
+Locate 12, 3, A : Locate 12, 4, B : Locate 12, 5, C
+Locate 12, 6, "---    =0"
+Locate 12, 7, "√" : Locate 13, 7, A² + B² + C²◢
+Goto 2
 ```
 
 </div>
