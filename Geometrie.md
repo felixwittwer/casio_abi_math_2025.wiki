@@ -297,6 +297,16 @@ Locate 8, 5, B²
 Locate 1, 6, "A ="
 Locate 8, 6, B◢
 Goto 7
+Lbl K
+0.5 * √((EI - FH)² + (FG - DI)² + (DH - EG)²) -> A
+Locate 1, 2, "Volumen (¹₆ Spatpr.)"
+Locate 1, 3, "V   ="
+Locate 7, 3, (1 / 6) * Y
+Locate 1, 4, "A="
+Locate 7, 4, A
+Locate 1, 5, "h="
+Locate 7, 5, 0.5 * Y / A◢
+Goto 7
 Lbl C
 Menu "Flugzeugaufgabe", "Zurück", 7, "4 Punkte, Zeit t", M, "2 Geraden, Geschw.", N, "2 Pkt.,t ,1 Ger.", O
 ClrText
