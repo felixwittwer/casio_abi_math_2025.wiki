@@ -19,3 +19,4 @@ Index
   * [d(Punkt, Graph)](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#dpunkt-graph)
 
   * [Rotationsvolumen](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Analysis#rotationsvolumen)
+* [Geometrie](https://github.com/felixwittwer/casio_abi_math_2025/wiki/Geometrie)
